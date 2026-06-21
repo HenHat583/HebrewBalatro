@@ -1,10 +1,10 @@
-{
+﻿{
   "id": "HebrewBalatro",
-  "name": "תרגום עברי לבלאטרו",
+  "name": "×ª×¨×’×•× ×¢×‘×¨×™ ×œ×‘×œ××˜×¨×•",
   "author": ["Hen Hatuka"],
   "description": "Full Hebrew (RTL) translation for Balatro. Requires Steamodded + Lovely Injector.",
   "prefix": "heb",
   "main_file": "main.lua",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "minimum_steamodded_version": "0.9.8"
 }

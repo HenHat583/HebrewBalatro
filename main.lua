@@ -1,8 +1,8 @@
---- HebrewBalatro - Full Hebrew RTL Translation Mod
+--- HebrewBalatro - Full Hebrew Translation Mod
 --- Requires: Steamodded >= 0.9.8, Lovely Injector
 --- Author: Hen Hatuka
 
--- ─── UTF-8 byte-level helpers ─────────────────────────────────────────────────
+-- ─── UTF-8 helpers ───────────────────────────────────────────────────────────
 
 local function utf8_split(s)
     local out, i, n = {}, 1, #s
@@ -29,10 +29,20 @@ local function utf8_codepoint(c)
     return (b1 - 0xF0) * 0x40000 + (b2 - 0x80) * 0x1000 + (b3 - 0x80) * 0x40 + (b4 - 0x80)
 end
 
--- ─── BiDi reordering ─────────────────────────────────────────────────────────
--- Used by the Lovely engine/text.lua patch for DynaText (char-by-char rendering).
--- UIElement text goes through love.graphics.newText which uses HarfBuzz via
--- use_native_text=true — HarfBuzz handles BiDi automatically there.
+local function has_hebrew(s)
+    if type(s) ~= 'string' then return false end
+    for i = 1, #s do
+        local b = s:byte(i)
+        if b == 0xD6 or b == 0xD7 then return true end
+    end
+    return false
+end
+
+-- ─── BiDi pre-reversal ───────────────────────────────────────────────────────
+-- LOVE/HarfBuzz applies Unicode BiDi to Hebrew text, displaying it in visual
+-- RTL order (reversed from memory). Pre-reversing Hebrew strings cancels out
+-- HarfBuzz's reversal so text renders in logical (memory) order — matching
+-- what is written in the localization files.
 
 local function is_rtl_cp(cp)
     return cp and ((cp >= 0x0590 and cp <= 0x05FF) or (cp >= 0xFB1D and cp <= 0xFB4F))
@@ -45,13 +55,23 @@ local function classify(char)
     return 'ltr'
 end
 
-local MIRROR = {['('] = ')', [')'] = '(', ['['] = ']', [']'] = '[', ['{'] = '}', ['}'] = '{'}
+local MIRROR = {['(']=')', [')']='(', ['[']=']', [']']='[', ['{']='}', ['}']='{'}
 
 local function bidi_reorder(text)
     if type(text) ~= 'string' or text == '' then return text end
 
-    local chars = utf8_split(text)
+    -- Preserve leading/trailing spaces so colored-text segment spaces
+    -- land in the correct position after HarfBuzz rendering.
+    local lead, trail = '', ''
+    local s, e = 1, #text
+    while s <= e and text:byte(s) == 0x20 do s = s + 1 end
+    while e >= s and text:byte(e) == 0x20 do e = e - 1 end
+    if s > 1 then lead = text:sub(1, s - 1) end
+    if e < #text then trail = text:sub(e + 1) end
+    local mid = text:sub(s, e)
+    if mid == '' then return text end
 
+    local chars = utf8_split(mid)
     local has_rtl = false
     for i = 1, #chars do
         if is_rtl_cp(utf8_codepoint(chars[i])) then has_rtl = true; break end
@@ -73,22 +93,13 @@ local function bidi_reorder(text)
     for i = #runs, 1, -1 do
         local r = runs[i]
         if r.kind == 'rtl' then
-            for j = #r.chars, 1, -1 do
-                local c = r.chars[j]
-                out[#out + 1] = MIRROR[c] or c
-            end
+            for j = #r.chars, 1, -1 do out[#out + 1] = MIRROR[r.chars[j]] or r.chars[j] end
         else
-            for j = 1, #r.chars do
-                out[#out + 1] = r.chars[j]
-            end
+            for j = 1, #r.chars do out[#out + 1] = r.chars[j] end
         end
     end
-
-    return table.concat(out)
+    return lead .. table.concat(out) .. trail
 end
-
--- Global alias used by the Lovely engine/text.lua DynaText patch.
-HebrewBalatro_bidi = bidi_reorder
 
 -- ─── Register Hebrew language ────────────────────────────────────────────────
 
@@ -107,7 +118,6 @@ SMODS.Language({
         min_filter = 'nearest',
         mag_filter = 'nearest',
         hinting = 'mono',
-        use_native_text = true,
     },
 })
 
@@ -120,3 +130,31 @@ local function patch_he_lang()
 end
 
 patch_he_lang()
+
+-- ─── Hooks: pre-reverse Hebrew before LOVE renders it ────────────────────────
+
+local _orig_newText = love.graphics.newText
+love.graphics.newText = function(font, text, ...)
+    if type(text) == 'string' and has_hebrew(text) then
+        text = bidi_reorder(text)
+    elseif type(text) == 'table' then
+        for i = 1, #text do
+            if type(text[i]) == 'string' and has_hebrew(text[i]) then
+                text[i] = bidi_reorder(text[i])
+            end
+        end
+    end
+    return _orig_newText(font, text, ...)
+end
+
+local _orig_print = love.graphics.print
+love.graphics.print = function(text, ...)
+    if type(text) == 'string' and has_hebrew(text) then text = bidi_reorder(text) end
+    return _orig_print(text, ...)
+end
+
+local _orig_printf = love.graphics.printf
+love.graphics.printf = function(text, ...)
+    if type(text) == 'string' and has_hebrew(text) then text = bidi_reorder(text) end
+    return _orig_printf(text, ...)
+end
