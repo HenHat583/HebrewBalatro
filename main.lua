@@ -101,6 +101,11 @@ local function bidi_reorder(text)
     return lead .. table.concat(out) .. trail
 end
 
+-- Global alias used by the Lovely engine/text.lua DynaText patch, which
+-- renders text character-by-character left-to-right (no HarfBuzz BiDi per
+-- glyph). Pre-reordering the whole string there yields correct RTL display.
+HebrewBalatro_bidi = bidi_reorder
+
 -- ─── Register Hebrew language ────────────────────────────────────────────────
 
 SMODS.Language({
@@ -131,6 +136,19 @@ end
 
 patch_he_lang()
 
+-- Force Hebrew on every load. The mod is a Hebrew translation — there is
+-- no reason to run it in another language.
+local _orig_love_load = love.load
+love.load = function(...)
+    local r = {_orig_love_load and _orig_love_load(...)}
+    if G and G.SETTINGS then G.SETTINGS.language = 'he' end
+    if G and G.LANGUAGES and G.LANGUAGES['he'] then
+        G.LANG = G.LANGUAGES['he']
+    end
+    patch_he_lang()
+    return table.unpack(r)
+end
+
 -- ─── Hooks: pre-reverse Hebrew before LOVE renders it ────────────────────────
 
 local _orig_newText = love.graphics.newText
@@ -157,4 +175,83 @@ local _orig_printf = love.graphics.printf
 love.graphics.printf = function(text, ...)
     if type(text) == 'string' and has_hebrew(text) then text = bidi_reorder(text) end
     return _orig_printf(text, ...)
+end
+
+-- ─── Reverse segment order in multi-part description lines ────────────────────
+-- SMODS.localize_box turns one description line into a row of text segments in
+-- logical (LTR) order. Each segment is reversed internally by the newText hook,
+-- but the segments themselves are still laid out left-to-right. For a Hebrew
+-- line — especially one with a colored/fixed element like {C:diamonds}יהלום —
+-- this puts the first word on the left. Reverse the segment list so the first
+-- logical segment ends up on the right (visual RTL).
+local function line_has_hebrew(lines)
+    if type(lines) ~= 'table' then return false end
+    for _, part in ipairs(lines) do
+        if type(part) == 'table' and part.strings then
+            for _, sp in ipairs(part.strings) do
+                if type(sp) == 'string' and has_hebrew(sp) then return true end
+            end
+        end
+    end
+    return false
+end
+
+-- Return getter/setter for a localize_box node's text, covering the three node
+-- shapes it produces: plain UIT.T, a UIT.C wrapper around a UIT.T, and a UIT.O
+-- wrapper around a DynaText.
+local function node_text_accessor(node)
+    if type(node) ~= 'table' then return nil end
+    if node.config and type(node.config.text) == 'string' then
+        return function() return node.config.text end,
+               function(v) node.config.text = v end
+    end
+    if node.nodes and node.nodes[1] and node.nodes[1].config then
+        local c = node.nodes[1].config
+        if type(c.text) == 'string' then
+            return function() return c.text end, function(v) c.text = v end
+        end
+        if c.object and c.object.config and type(c.object.config.string) == 'table'
+           and type(c.object.config.string[1]) == 'string' then
+            return function() return c.object.config.string[1] end,
+                   function(v) c.object.config.string[1] = v end
+        end
+    end
+    return nil
+end
+
+-- LOVE lays out each text segment as an independent object and trims the space
+-- glyphs that fall on an object's outer edge, so leading/trailing spaces between
+-- reversed segments vanish (words touch). Trim every segment's edge spaces and
+-- re-insert each real word boundary as an explicit fixed-width spacer column.
+local SPACER_W = 0.13
+
+if SMODS and SMODS.localize_box then
+    local _orig_localize_box = SMODS.localize_box
+    SMODS.localize_box = function(lines, args)
+        local final_line = _orig_localize_box(lines, args)
+        if type(final_line) ~= 'table' or #final_line < 2 or not line_has_hebrew(lines) then
+            return final_line
+        end
+
+        local lead, trail = {}, {}
+        for i, node in ipairs(final_line) do
+            local get, set = node_text_accessor(node)
+            if get then
+                local t = get()
+                lead[i]  = (t:match('^ ') ~= nil)
+                trail[i] = (t:match(' $') ~= nil)
+                local trimmed = t:gsub('^ +', ''):gsub(' +$', '')
+                if trimmed ~= '' then set(trimmed) end
+            end
+        end
+
+        local rev = {}
+        for i = #final_line, 1, -1 do
+            rev[#rev + 1] = final_line[i]
+            if i > 1 and (trail[i - 1] or lead[i]) then
+                rev[#rev + 1] = {n = G.UIT.C, config = {minw = SPACER_W}, nodes = {}}
+            end
+        end
+        return rev
+    end
 end

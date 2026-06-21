@@ -1,0 +1,17 @@
+[manifest]
+version = "1.0.0"
+
+# DynaText (engine/text.lua) renders text character-by-character, appending each
+# glyph to letters[] in memory order, then drawing letters[] left-to-right.
+# HarfBuzz BiDi is NOT applied per single glyph, so Hebrew DynaText (card names,
+# rarity labels, the "page X/Y" cycler, animated effect text) renders reversed.
+#
+# Pre-reorder `v` into visual RTL order just before the glyph loop, so the
+# letters[] end up in visual order and drawing them LTR yields correct RTL text.
+[[patches]]
+[patches.pattern]
+target = "engine/text.lua"
+pattern = "for _, c in utf8.chars(v) do"
+position = "before"
+match_indent = true
+payload = "if HebrewBalatro_bidi then v = HebrewBalatro_bidi(v) end"
