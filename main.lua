@@ -136,6 +136,7 @@ end
 
 patch_he_lang()
 
+
 -- Force Hebrew on every load. The mod is a Hebrew translation — there is
 -- no reason to run it in another language.
 local _orig_love_load = love.load
