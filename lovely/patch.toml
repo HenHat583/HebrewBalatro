@@ -1,17 +1,47 @@
 [manifest]
 version = "1.0.0"
 
-# DynaText (engine/text.lua) renders text character-by-character, appending each
-# glyph to letters[] in memory order, then drawing letters[] left-to-right.
-# HarfBuzz BiDi is NOT applied per single glyph, so Hebrew DynaText (card names,
-# rarity labels, the "page X/Y" cycler, animated effect text) renders reversed.
-#
-# Pre-reorder `v` into visual RTL order just before the glyph loop, so the
-# letters[] end up in visual order and drawing them LTR yields correct RTL text.
+# Every place the game hands text to LOVE. LOVE 11 has no BiDi, so Hebrew is
+# converted to visual order here (see bidi.lua). The patterns match only the text
+# argument, so they keep working when Steamodded rewrites the rest of the line.
+
+# UIElement: labels, buttons, descriptions
+[[patches]]
+[patches.regex]
+target = "engine/ui.lua"
+pattern = '''\{G\.C\.WHITE, ?self\.config\.text\}'''
+position = "at"
+payload = "{G.C.WHITE, HebrewBalatro and HebrewBalatro.ui_text(self.config) or self.config.text}"
+
+# UIElement: text that changes while it is on screen
+[[patches]]
+[patches.regex]
+target = "engine/ui.lua"
+pattern = '''self\.config\.text_drawable:set\(self\.config\.text\)'''
+position = "at"
+payload = "self.config.text_drawable:set(HebrewBalatro and HebrewBalatro.ui_text(self.config) or self.config.text)"
+
+# DynaText: animated text, drawn letter by letter
 [[patches]]
 [patches.pattern]
 target = "engine/text.lua"
 pattern = "for _, c in utf8.chars(v) do"
 position = "before"
 match_indent = true
-payload = "if HebrewBalatro_bidi then v = HebrewBalatro_bidi(v) end"
+payload = "if HebrewBalatro then v = HebrewBalatro.dyna_text(v) end"
+
+# Rows that the game builds from separate elements in English order
+[[patches]]
+[patches.regex]
+target = "engine/ui.lua"
+pattern = '''for k, v in ipairs\(node\.children\) do'''
+position = "at"
+payload = "for k, v in ipairs(HebrewBalatro and HebrewBalatro.layout_order(node) or node.children) do"
+
+# The blind reward counts down by removing one byte, but the shekel sign is three
+[[patches]]
+[patches.regex]
+target = "functions/common_events.lua"
+pattern = '''dollars_to_be_earned:sub\(2\)'''
+position = "at"
+payload = "dollars_to_be_earned:sub(1 + #localize('$'))"

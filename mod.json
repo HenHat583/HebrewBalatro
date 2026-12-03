@@ -2,9 +2,9 @@
   "id": "HebrewBalatro",
   "name": "תרגום עברי לבלאטרו",
   "author": ["Hen Hatuka"],
-  "description": "Full Hebrew (RTL) translation for Balatro. Requires Steamodded + Lovely Injector.",
+  "description": "תרגום מלא לעברית, מימין לשמאל. עובד מיד אחרי ההתקנה. Full Hebrew (RTL) translation; turns on by itself.",
   "prefix": "heb",
   "main_file": "main.lua",
-  "version": "1.0.13",
-  "minimum_steamodded_version": "0.9.8"
+  "version": "1.0.14",
+  "dependencies": ["Steamodded (>=1.0.0~BETA)"]
 }
