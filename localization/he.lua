@@ -43,8 +43,8 @@ return {
                 name="חפיסה משובצת",
                 text={
                     "התחל ריצה עם",
-                    "{C:attention}26{C:spades} עלים{} ו-",
-                    "{C:attention}26{C:hearts} לבבות{} בחפיסה",
+                    "{C:attention}26{C:spades} עלים{}",
+                    "ו-{C:attention}26{C:hearts} לבבות{} בחפיסה",
                 },
             },
             b_erratic={
@@ -100,8 +100,8 @@ return {
             b_plasma={
                 name="חפיסת פלזמה",
                 text={
-                    "איזון {C:blue}צ'יפים{} ו-",
-                    "{C:red}מכפיל{} בחישוב",
+                    "איזון {C:blue}צ'יפים{}",
+                    "ו{C:red}מכפיל{} בחישוב",
                     "ציון לפי היד המופעלת",
                     "{C:red}X#1#{} גודל בליינד בסיסי",
                 },
@@ -126,7 +126,7 @@ return {
                     "התחל ריצה עם",
                     "{C:tarot,T:v_tarot_merchant}#1#{},",
                     "{C:planet,T:v_planet_merchant}#2#{},",
-                    "ו-{C:attention,T:v_overstock_norm}#3#",
+                    "ו{C:attention,T:v_overstock_norm}#3#",
                 },
             },
         },
@@ -334,6 +334,19 @@ return {
             },
         },
         Edition={
+            -- Steamodded
+            e_negative_generic={
+                name="שלילי",
+                text={
+                    "{C:dark_edition}+#1#{} חריץ",
+                },
+            },
+            e_negative_playing_card={
+                name="שלילי",
+                text={
+                    "{C:dark_edition}+#1#{} גודל יד",
+                },
+            },
             e_base={
                 name="בסיסי",
                 text={
@@ -388,7 +401,7 @@ return {
             m_gold={
                 name="קלף זהב",
                 text={
-                    "{C:money}₪#1#{} אם קלף זה",
+                    "{C:money}#1#{} אם קלף זה",
                     "מוחזק ביד",
                     "בסוף הסיבוב",
                 },
@@ -397,15 +410,15 @@ return {
                 name="קלף מזל",
                 text={
                     "{C:green}#1# מתוך #3#{} סיכוי",
-                    "ל-{C:mult}+#2#{} מכפיל",
-                    "{C:green}#1# מתוך #5#{} סיכוי",
+                    "ל{C:mult}+#2#{} מכפיל",
+                    "{C:green}#6# מתוך #5#{} סיכוי",
                     "לזכות ב-{C:money}₪#4#",
                 },
             },
             m_mult={
                 name="קלף מכפיל",
                 text={
-                    "{C:mult}+#1#{} מכפיל",
+                    "{C:mult}#1#{} מכפיל",
                 },
             },
             m_steel={
@@ -419,7 +432,7 @@ return {
             m_stone={
                 name="קלף אבן",
                 text={
-                    "{C:chips}+#1#{} צ'יפים",
+                    "{C:chips}#1#{} צ'יפים",
                     "ללא דרגה או צבע",
                 },
             },
@@ -590,8 +603,8 @@ return {
                 name="פורץ",
                 text={
                     "כשנבחר {C:attention}בליינד{},",
-                    "קבל {C:blue}+#1#{} ידיים ו-",
-                    "{C:attention}אבד את כל ההשלכות",
+                    "קבל {C:blue}+#1#{} ידיים",
+                    "ו{C:attention}אבד את כל ההשלכות",
                 },
             },
             j_burnt={
@@ -850,15 +863,15 @@ return {
                 name="ביצה",
                 text={
                     "מרוויח {C:money}₪#1#{} של",
-                    "{C:attention}ערך מכירה{} ב-",
-                    "סוף הסיבוב",
+                    "{C:attention}ערך מכירה{}",
+                    "בסוף הסיבוב",
                 },
             },
             j_erosion={
                 name="שחיקה",
                 text={
                     "{C:red}+#1#{} מכפיל לכל קלף",
-                    "מתחת ל{C:attention}#3#{}",
+                    "מתחת ל-{C:attention}#3#{}",
                     "בחפיסה המלאה",
                     "{C:inactive}(כרגע {C:red}+#2#{C:inactive} מכפיל)",
                 },
@@ -943,9 +956,9 @@ return {
                 name="קלף מתנה",
                 text={
                     "הוסף {C:money}₪#1#{} של {C:attention}ערך מכירה",
-                    "לכל {C:attention}ג'וקר{} ו-",
-                    "קלף {C:attention}חד-פעמי{} ב-",
-                    "סוף הסיבוב",
+                    "לכל {C:attention}ג'וקר{}",
+                    "וקלף {C:attention}חד-פעמי{}",
+                    "בסוף הסיבוב",
                 },
             },
             j_glass={
@@ -958,8 +971,8 @@ return {
                 },
                 unlock={
                     "החזק לפחות {E:1,C:attention}#1#",
-                    "{E:1,C:attention}#2# זכוכית{} ב-",
-                    "חפיסה שלך",
+                    "{E:1,C:attention}#2# זכוכית{}",
+                    "בחפיסה שלך",
                 },
             },
             j_gluttenous_joker={
@@ -973,8 +986,8 @@ return {
             j_golden={
                 name="ג'וקר זהב",
                 text={
-                    "הרווח {C:money}₪#1#{} ב-",
-                    "סוף הסיבוב",
+                    "הרווח {C:money}₪#1#{}",
+                    "בסוף הסיבוב",
                 },
             },
             j_greedy_joker={
@@ -1031,7 +1044,7 @@ return {
                 name="תג תלוי",
                 text={
                     "הפעל שוב את {C:attention}הקלף הראשון{}",
-                    "שפעיל ב-",
+                    "שפעיל",
                     "{C:attention}#1#{} פעמים נוספות",
                 },
                 unlock={
@@ -1057,8 +1070,8 @@ return {
                 },
                 unlock={
                     "השלך {E:1,C:attention}5",
-                    "{E:1,C:attention}נסיכים{} בו-",
-                    "זמנית",
+                    "{E:1,C:attention}נסיכים{}",
+                    "בו-זמנית",
                 },
             },
             j_hologram={
@@ -1102,8 +1115,8 @@ return {
                 },
                 unlock={
                     "נצח ריצה ללא",
-                    "יותר מ-",
-                    "{E:1,C:attention}4 ג'וקרים{}",
+                    "יותר",
+                    "מ-{E:1,C:attention}4 ג'וקרים{}",
                 },
             },
             j_joker={
@@ -1213,7 +1226,7 @@ return {
                     "{C:red}#2#{} גודל יד",
                 },
                 unlock={
-                    "נצח ריצה ב{E:1,C:attention}#1#",
+                    "נצח ריצה ב-{E:1,C:attention}#1#",
                     "סיבובים או פחות",
                 },
             },
@@ -1421,7 +1434,7 @@ return {
                 name="טיל",
                 text={
                     "הרווח {C:money}₪#1#{} בסוף הסיבוב",
-                    "התשלום גדל ב{C:money}₪#2#{}",
+                    "התשלום גדל ב-{C:money}₪#2#{}",
                     "כשמובס {C:attention}בוס בליינד{}",
                 },
             },
@@ -1556,8 +1569,8 @@ return {
                 },
                 unlock={
                     "יש לפחות {C:attention}#1#",
-                    "{E:1,C:attention}#2#{} ב",
-                    "חפיסתך",
+                    "{E:1,C:attention}#2#{}",
+                    "בחפיסתך",
                 },
             },
             j_smiley={
@@ -1739,8 +1752,8 @@ return {
             j_triboulet={
                 name="טריבולה",
                 text={
-                    "{C:attention}מלכים{} ו",
-                    "{C:attention}מלכות{} פעילים נותנים",
+                    "{C:attention}מלכים{}",
+                    "ו{C:attention}מלכות{} פעילים נותנים",
                     "{X:mult,C:white} X#1# {} מכפיל כשפעיל",
                 },
                 unlock={
@@ -1785,8 +1798,8 @@ return {
                 name="שעועית צב",
                 text={
                     "{C:attention}+#1#{} גודל יד,",
-                    "קטן ב",
-                    "{C:red}#2#{} כל סיבוב",
+                    "קטן ב-{C:red}#2#{}",
+                    "כל סיבוב",
                 },
             },
             j_vagabond={
@@ -1810,7 +1823,7 @@ return {
                 name="ווקי-טוקי",
                 text={
                     "כל {C:attention}10{} או {C:attention}4{} שוחק",
-                    "נותן {C:chips}+#1#{} צ'יפים ו",
+                    "נותן {C:chips}+#1#{} צ'יפים וגם",
                     "{C:mult}+#2#{} מכפיל כשפעיל",
                 },
             },
@@ -1823,7 +1836,7 @@ return {
                     "{C:inactive}(כרגע {C:chips}+#1#{C:inactive} צ'יפים)",
                 },
                 unlock={
-                    "נצח ריצה ב{E:1,C:attention}#1#",
+                    "נצח ריצה ב-{E:1,C:attention}#1#",
                     "סיבובים או פחות",
                 },
             },
@@ -1865,6 +1878,210 @@ return {
             },
         },
         Other={
+            -- Steamodded
+            artist={
+                text={
+                    "{C:inactive}אמן",
+                },
+            },
+            card_blind_size={
+                text={
+                    "{C:blind}#1#{} גודל בליינד",
+                },
+            },
+            card_chips_minus={
+                text={
+                    "{C:chips}#1#{} צ'יפים",
+                },
+            },
+            card_extra_blind_size={
+                text={
+                    "{C:blind}#1#{} גודל בליינד נוסף",
+                },
+            },
+            card_extra_h_blind_size={
+                text={
+                    "{C:blind}#1#{} גודל בליינד נוסף כשמוחזק ביד",
+                },
+            },
+            card_extra_h_chips={
+                text={
+                    "{C:chips}#1#{} צ'יפים כשמוחזק ביד",
+                },
+            },
+            card_extra_h_dollars={
+                text={
+                    "{C:money}#1#{} אם מוחזק ביד בסוף הסיבוב",
+                },
+            },
+            card_extra_h_mult={
+                text={
+                    "{C:mult}#1#{} מכפיל נוסף כשמוחזק ביד",
+                },
+            },
+            card_extra_h_score={
+                text={
+                    "{C:purple}#1#{} ציון נוסף כשמוחזק ביד",
+                },
+            },
+            card_extra_h_x_blind_size={
+                text={
+                    "{X:blind,C:white}X#1#{} גודל בליינד נוסף כשמוחזק ביד",
+                },
+            },
+            card_extra_h_x_chips={
+                text={
+                    "{X:chips,C:white}X#1#{} צ'יפים נוספים כשמוחזק ביד",
+                },
+            },
+            card_extra_h_x_mult={
+                text={
+                    "{X:mult,C:white}X#1#{} מכפיל נוסף כשמוחזק ביד",
+                },
+            },
+            card_extra_h_x_score={
+                text={
+                    "{X:purple,C:white}X#1#{} ציון נוסף כשמוחזק ביד",
+                },
+            },
+            card_extra_mult={
+                text={
+                    "{C:mult}#1#{} מכפיל נוסף",
+                },
+            },
+            card_extra_p_dollars={
+                text={
+                    "{C:money}#1#{} כשפעיל",
+                },
+            },
+            card_extra_repetitions={
+                text={
+                    "מפעיל קלף זה מחדש",
+                    "{C:attention}#1#{} #2#",
+                },
+            },
+            card_extra_score={
+                text={
+                    "{C:purple}#1#{} ציון נוסף",
+                },
+            },
+            card_extra_x_blind_size={
+                text={
+                    "{X:blind,C:white}X#1#{} גודל בליינד נוסף",
+                },
+            },
+            card_extra_x_chips={
+                text={
+                    "{X:chips,C:white}X#1#{} צ'יפים נוספים",
+                },
+            },
+            card_extra_x_mult={
+                text={
+                    "{X:mult,C:white}X#1#{} מכפיל נוסף",
+                },
+            },
+            card_extra_x_score={
+                text={
+                    "{X:purple,C:white}X#1#{} ציון נוסף",
+                },
+            },
+            card_h_blind_size={
+                text={
+                    "{C:blind}#1#{} גודל בליינד כשמוחזק ביד",
+                },
+            },
+            card_h_score={
+                text={
+                    "{C:purple}#1#{} ציון כשמוחזק ביד",
+                },
+            },
+            card_h_x_blind_size={
+                text={
+                    "{X:blind,C:white}X#1#{} גודל בליינד כשמוחזק ביד",
+                },
+            },
+            card_h_x_chips={
+                text={
+                    "{X:chips,C:white}X#1#{} צ'יפים כשמוחזק ביד",
+                },
+            },
+            card_h_x_mult={
+                text={
+                    "{X:mult,C:white}X#1#{} מכפיל כשמוחזק ביד",
+                },
+            },
+            card_h_x_score={
+                text={
+                    "{X:purple,C:white}X#1#{} ציון כשמוחזק ביד",
+                },
+            },
+            card_score={
+                text={
+                    "{C:purple}#1#{} ציון",
+                },
+            },
+            card_x_blind_size={
+                text={
+                    "{X:blind,C:white}X#1#{} גודל בליינד",
+                },
+            },
+            card_x_chips={
+                text={
+                    "{X:chips,C:white}X#1#{} צ'יפים",
+                },
+            },
+            card_x_mult={
+                text={
+                    "{X:mult,C:white}X#1#{} מכפיל",
+                },
+            },
+            card_x_score={
+                text={
+                    "{X:purple,C:white}X#1#{} ציון",
+                },
+            },
+            artist_credit={
+                name="אמן",
+                text={
+                    "{E:1}#1#{}",
+                },
+            },
+            generic_card_limit={
+                name="מגבלת קלפים",
+                text={
+                    "{C:dark_edition}#1#{} חריץ",
+                },
+            },
+            generic_card_limit_pc={
+                name="גודל יד",
+                text={
+                    "{C:dark_edition}#1#{} גודל יד",
+                },
+            },
+            generic_card_limit_pc_plural={
+                name="גודל יד",
+                text={
+                    "{C:dark_edition}#1#{} גודל יד",
+                },
+            },
+            generic_card_limit_plural={
+                name="מגבלת קלפים",
+                text={
+                    "{C:dark_edition}#1#{} חריצים",
+                },
+            },
+            generic_extra_slots={
+                name="חריצים בשימוש",
+                text={
+                    "תופס {C:dark_edition}#1#{} חריצים",
+                },
+            },
+            generic_extra_slots_pc={
+                name="מקום ביד",
+                text={
+                    "תופס {C:dark_edition}#1#{} מקומות ביד",
+                },
+            },
             black_sticker={
                 name="מדבקה שחורה",
                 text={
@@ -1897,7 +2114,7 @@ return {
             },
             card_extra_chips={
                 text={
-                    "{C:chips}+#1#{} צ'יפים נוספים",
+                    "{C:chips}#1#{} צ'יפים נוספים",
                 },
             },
             challenge_locked={
@@ -1928,8 +2145,8 @@ return {
                 name="נעול",
                 text={
                     "גלה לפחות",
-                    "{C:attention}#1#{} פריטים מ",
-                    "האוסף שלך",
+                    "{C:attention}#1#{} פריטים",
+                    "מהאוסף שלך",
                 },
             },
             deck_locked_stake={
@@ -2193,8 +2410,8 @@ return {
             rental={
                 name="השכרה",
                 text={
-                    "מאבד {C:money}₪#1#{} ב",
-                    "סוף הסיבוב",
+                    "מאבד {C:money}₪#1#{}",
+                    "בסוף הסיבוב",
                 },
             },
             undiscovered_booster={
@@ -2289,7 +2506,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2298,7 +2515,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2307,7 +2524,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2316,7 +2533,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2325,7 +2542,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2334,7 +2551,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2343,7 +2560,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2352,7 +2569,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2361,7 +2578,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2370,7 +2587,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2379,7 +2596,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2388,7 +2605,7 @@ return {
                 text={
                     "{S:0.8}({S:0.8,V:1}רמה #1#{S:0.8}){} שדרג",
                     "{C:attention}#2#",
-                    "{C:mult}+#3#{} מכפיל ו-",
+                    "{C:mult}+#3#{} מכפיל וגם",
                     "{C:chips}+#4#{} צ'יפים",
                 },
             },
@@ -2406,8 +2623,8 @@ return {
                 name="אורה",
                 text={
                     "הוסף {C:dark_edition}ניילון{}, {C:dark_edition}הולוגרפי{},",
-                    "או {C:dark_edition}פוליכרום{} ל-",
-                    "{C:attention}קלף 1{} שנבחר ביד",
+                    "או {C:dark_edition}פוליכרום{}",
+                    "ל{C:attention}קלף 1{} שנבחר ביד",
                 },
             },
             c_black_hole={
@@ -2430,15 +2647,15 @@ return {
                 name="דז'ה וו",
                 text={
                     "הוסף {C:red}חותם אדום{}",
-                    "ל-{C:attention}קלף 1{} שנבחר",
+                    "ל{C:attention}קלף 1{} שנבחר",
                     "בידך",
                 },
             },
             c_ectoplasm={
                 name="אקטופלזמה",
                 text={
-                    "הוסף {C:dark_edition}שלילי{} ל-",
-                    "{C:attention}ג'וקר{} אקראי,",
+                    "הוסף {C:dark_edition}שלילי{}",
+                    "ל{C:attention}ג'וקר{} אקראי,",
                     "{C:red}-#1#{} גודל יד",
                 },
             },
@@ -2463,8 +2680,8 @@ return {
             c_hex={
                 name="קסם",
                 text={
-                    "הוסף {C:dark_edition}פוליכרום{} ל-",
-                    "{C:attention}ג'וקר{} אקראי, השמד",
+                    "הוסף {C:dark_edition}פוליכרום{}",
+                    "ל{C:attention}ג'וקר{} אקראי, השמד",
                     "את כל שאר הג'וקרים",
                 },
             },
@@ -2489,7 +2706,7 @@ return {
                 name="מדיום",
                 text={
                     "הוסף {C:purple}חותם סגול{}",
-                    "ל-{C:attention}קלף 1{} שנבחר",
+                    "ל{C:attention}קלף 1{} שנבחר",
                     "בידך",
                 },
             },
@@ -2522,7 +2739,7 @@ return {
                 name="קמע",
                 text={
                     "הוסף {C:attention}חותם זהב{}",
-                    "ל-{C:attention}קלף 1{} שנבחר",
+                    "ל{C:attention}קלף 1{} שנבחר",
                     "בידך",
                 },
             },
@@ -2530,7 +2747,7 @@ return {
                 name="טראנס",
                 text={
                     "הוסף {C:blue}חותם כחול{}",
-                    "ל-{C:attention}קלף 1{} שנבחר",
+                    "ל{C:attention}קלף 1{} שנבחר",
                     "בידך",
                 },
             },
@@ -2668,8 +2885,8 @@ return {
                 name="תג ניילון",
                 text={
                     "הג'וקר הבסיסי הבא",
-                    "בחנות חינמי ו-",
-                    "הופך {C:dark_edition}ניילון{}",
+                    "בחנות חינמי",
+                    "והופך {C:dark_edition}ניילון{}",
                 },
             },
             tag_garbage={
@@ -2692,8 +2909,8 @@ return {
                 name="תג הולוגרפי",
                 text={
                     "הג'וקר הבסיסי הבא",
-                    "בחנות חינמי ו-",
-                    "הופך {C:dark_edition}הולוגרפי{}",
+                    "בחנות חינמי",
+                    "והופך {C:dark_edition}הולוגרפי{}",
                 },
             },
             tag_investment={
@@ -2722,8 +2939,8 @@ return {
                 name="תג שלילי",
                 text={
                     "הג'וקר הבסיסי הבא",
-                    "בחנות חינמי ו-",
-                    "הופך {C:dark_edition}שלילי{}",
+                    "בחנות חינמי",
+                    "והופך {C:dark_edition}שלילי{}",
                 },
             },
             tag_orbital={
@@ -2737,8 +2954,8 @@ return {
                 name="תג פוליכרום",
                 text={
                     "הג'וקר הבסיסי הבא",
-                    "בחנות חינמי ו-",
-                    "הופך {C:dark_edition}פוליכרום{}",
+                    "בחנות חינמי",
+                    "והופך {C:dark_edition}פוליכרום{}",
                 },
             },
             tag_rare={
@@ -2791,8 +3008,7 @@ return {
                 name="הרכב",
                 text={
                     "משפר {C:attention}#1#{} קלף שנבחר",
-                    "ל-",
-                    "{C:attention}#2#{}",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_death={
@@ -2808,8 +3024,7 @@ return {
                 name="השטן",
                 text={
                     "משפר {C:attention}#1#{} קלף שנבחר",
-                    "ל-",
-                    "{C:attention}#2#{}",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_emperor={
@@ -2824,8 +3039,8 @@ return {
                 name="האימפרטריצה",
                 text={
                     "משפר {C:attention}#1#{}",
-                    "קלפים שנבחרו ל-",
-                    "{C:attention}#2#s{}",
+                    "קלפים שנבחרו",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_fool={
@@ -2848,8 +3063,8 @@ return {
                 name="ההיירופנט",
                 text={
                     "משפר {C:attention}#1#{}",
-                    "קלפים שנבחרו ל-",
-                    "{C:attention}#2#s{}",
+                    "קלפים שנבחרו",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_hermit={
@@ -2879,24 +3094,22 @@ return {
                 name="צדק",
                 text={
                     "משפר {C:attention}#1#{} קלף שנבחר",
-                    "ל-",
-                    "{C:attention}#2#{}",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_lovers={
                 name="האוהבים",
                 text={
                     "משפר {C:attention}#1#{} קלף שנבחר",
-                    "ל-",
-                    "{C:attention}#2#{}",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_magician={
                 name="הקוסם",
                 text={
                     "משפר {C:attention}#1#{}",
-                    "קלפים שנבחרו ל-",
-                    "{C:attention}#2#s{}",
+                    "קלפים שנבחרו",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_moon={
@@ -2904,7 +3117,7 @@ return {
                 text={
                     "ממיר עד",
                     "{C:attention}#1#{} קלפים שנבחרו",
-                    "ל-{V:1}#2#{}",
+                    "ל{V:1}#2#{}",
                 },
             },
             c_star={
@@ -2912,7 +3125,7 @@ return {
                 text={
                     "ממיר עד",
                     "{C:attention}#1#{} קלפים שנבחרו",
-                    "ל-{V:1}#2#{}",
+                    "ל{V:1}#2#{}",
                 },
             },
             c_strength={
@@ -2928,7 +3141,7 @@ return {
                 text={
                     "ממיר עד",
                     "{C:attention}#1#{} קלפים שנבחרו",
-                    "ל-{V:1}#2#{}",
+                    "ל{V:1}#2#{}",
                 },
             },
             c_temperance={
@@ -2944,8 +3157,7 @@ return {
                 name="המגדל",
                 text={
                     "משפר {C:attention}#1#{} קלף שנבחר",
-                    "ל-",
-                    "{C:attention}#2#{}",
+                    "ל{C:attention}#2#{}",
                 },
             },
             c_wheel_of_fortune={
@@ -2962,7 +3174,7 @@ return {
                 text={
                     "ממיר עד",
                     "{C:attention}#1#{} קלפים שנבחרו",
-                    "ל-{V:1}#2#{}",
+                    "ל{V:1}#2#{}",
                 },
             },
         },
@@ -3008,8 +3220,8 @@ return {
             v_glow_up={
                 name="זוהר",
                 text={
-                    "קלפי {C:dark_edition}ניילון{}, {C:dark_edition}הולוגרפי{} ו-",
-                    "{C:dark_edition}פוליכרום{}",
+                    "קלפי {C:dark_edition}ניילון{}, {C:dark_edition}הולוגרפי{}",
+                    "ו{C:dark_edition}פוליכרום{}",
                     "מופיעים {C:attention}#1#X{} יותר",
                 },
                 unlock={
@@ -3038,8 +3250,8 @@ return {
             v_hone={
                 name="השחזה",
                 text={
-                    "קלפי {C:dark_edition}ניילון{}, {C:dark_edition}הולוגרפי{} ו-",
-                    "{C:dark_edition}פוליכרום{}",
+                    "קלפי {C:dark_edition}ניילון{}, {C:dark_edition}הולוגרפי{}",
+                    "ו{C:dark_edition}פוליכרום{}",
                     "מופיעים {C:attention}#1#X{} יותר",
                 },
             },
@@ -3106,15 +3318,15 @@ return {
             v_observatory={
                 name="מצפה כוכבים",
                 text={
-                    "קלפי {C:planet}כוכב{} ב-",
-                    "אזור ה{C:attention}חד-פעמי{} נותנים",
+                    "קלפי {C:planet}כוכב{}",
+                    "באזור ה{C:attention}חד-פעמי{} נותנים",
                     "{X:red,C:white} X#1# {} מכפיל עבור",
                     "{C:attention}יד הפוקר{} שלהם",
                 },
                 unlock={
                     "השתמש בסך {C:attention}#1#{}",
-                    "קלפי {C:planet}כוכב{} מ-",
-                    "{C:planet}חבילת תגבור שמימית{}",
+                    "קלפי {C:planet}כוכב{}",
+                    "מ{C:planet}חבילת תגבור שמימית{}",
                     "{C:inactive}(#2#)",
                 },
             },
@@ -3127,8 +3339,8 @@ return {
                 },
                 unlock={
                     "השתמש בסך {C:attention}#1#{}",
-                    "קלפי {C:tarot}טארוט{} מ-",
-                    "{C:tarot}חבילת ארקנה{}",
+                    "קלפי {C:tarot}טארוט{}",
+                    "מ{C:tarot}חבילת ארקנה{}",
                     "{C:inactive}(#2#)",
                 },
             },
@@ -3281,7 +3493,7 @@ return {
                     "{C:attention}חבילות שמימיות{} תמיד",
                     "מכילות את קלף ה{C:planet}כוכב{}",
                     "של יד הפוקר",
-                    "ה{C:attention}מנוגנת ביותר{}",
+                    "ה{C:attention}מופעלת ביותר{}",
                 },
             },
             v_wasteful={
@@ -3297,6 +3509,8 @@ return {
 
     misc={
         achievement_descriptions={
+            -- Steamodded
+            hidden_achievement="שחק עוד כדי לגלות!",
             _100000k="קבל 100,000,000 צ'יפים ביד אחת",
             _1000k="קבל 1,000,000 צ'יפים ביד אחת",
             _10k="קבל 10,000 צ'יפים ביד אחת",
@@ -3330,6 +3544,8 @@ return {
             you_get_what_you_get="נצח בריצה ללא גלגול מחדש בחנות",
         },
         achievement_names={
+            -- Steamodded
+            hidden_achievement="???",
             _100000k="100,000K",
             _1000k="1,000K",
             _10k="10K",
@@ -3337,7 +3553,7 @@ return {
             ante_upper="אנטה עליונה!",
             astronomy="אסטרונומיה",
             big_hands="ידיים גדולות",
-            card_discarder="מַשְׁלִיך קלפים",
+            card_discarder="משליך קלפים",
             card_player="שחקן קלפים",
             cartomancy="קרטומנסיה",
             clairvoyance="ראייה עתידית",
@@ -3431,6 +3647,77 @@ return {
             },
         },
         dictionary={
+            -- Steamodded
+            b_achievements="הישגים",
+            b_additions="תוספות",
+            b_applies_stakes_1="מחיל את ",
+            b_applies_stakes_2="",
+            b_author="יוצר",
+            b_authors="יוצרים",
+            b_browse="עיון",
+            b_by="מאת: ",
+            b_config="הגדרות",
+            b_deckskins_def="צבעי ברירת מחדל",
+            b_deckskins_hc="צבעים בניגודיות גבוהה",
+            b_deckskins_lc="צבעים בניגודיות נמוכה",
+            b_developed_by="פותח על ידי ",
+            b_disable_mod_badges="הסתר תגי מודים",
+            b_github_bugs_1="ניתן לדווח שם על באגים",
+            b_github_bugs_2="ולשלוח תרומות קוד.",
+            b_github_project="הפרויקט ב-Github",
+            b_graphics_mipmap_level="רמת Mipmap",
+            b_limit="עד ",
+            b_lovely_mod="(מוד Lovely) ",
+            b_mod_list="רשימת המודים הפעילים",
+            b_mod_loader="טוען המודים",
+            b_modded_version="גרסה עם מודים!",
+            b_mods="מודים",
+            b_mods_cap="מודים",
+            b_no_mods="לא נמצאו מודים...",
+            b_open_mods_dir="פתח את תיקיית המודים",
+            b_priority="עדיפות: ",
+            b_retrigger_plural="פעמים",
+            b_retrigger_single="פעם",
+            b_rewrite_by="שוכתב על ידי ",
+            b_run_select_reduce="מצב ביצועים בבחירת ריצה",
+            b_run_select_reduce_info={
+                "מצמצם את מספר הקלפים המוצגים",
+                "ומבטל אנימציות",
+            },
+            b_search_button="חפש",
+            b_search_prompt="חפש מודים",
+            b_seeded_unlocks="פתיחות בריצה עם זרע",
+            b_seeded_unlocks_info="מאפשר פתיחות וגילויים בריצות עם זרע",
+            b_stickers="מדבקות",
+            b_unknown="לא ידוע",
+            b_vanilla_run_select="בחירת ריצה מקורית",
+            b_vanilla_run_select_info={
+                "ההגדרה לא תקפה אם",
+                "מודים הוסיפו עמודים",
+            },
+            b_vanilla_stake="תצוגת הימור מקורית",
+            b_vanilla_stake_info={
+                "מחליף את תצוגת ההימורים",
+                "בפרטי הריצה",
+            },
+            k_enhanced="שיפור",
+            ml_achievement_settings={
+                "כבוי",
+                "פועל",
+                "עקיפת הגבלות",
+            },
+            run_select_deck_choice="בחר חפיסה",
+            run_select_deck_choice_random="חפיסה אקראית",
+            run_select_locked_stake="נעול",
+            run_select_locked_stake_and=" ו",
+            run_select_locked_stake_message="נצח עם חפיסה זו ב",
+            run_select_nothing="ללא",
+            run_select_play="שחק",
+            run_select_quick_start="כמו קודם",
+            run_select_selected="נבחר",
+            run_select_stake_choice="בחר הימור",
+            run_select_stake_choice_random="הימור אקראי",
+            run_setup_enable_seed="השתמש בזרע",
             ["$"]="₪",
             ["₪"]="₪",
             b_FAQ="שאלות נפוצות",
@@ -3551,7 +3838,7 @@ return {
             k_banned_tags="תגים אסורים",
             k_base_cap="בסיס",
             k_base_cards="קלפי בסיס",
-            k_best_hand="יד הטובה ביותר",
+            k_best_hand="היד הטובה ביותר",
             k_booster="תגבור",
             k_buffoon_pack="חבילת ליצן",
             k_cap_consumables="חד-פעמיים",
@@ -3599,7 +3886,7 @@ return {
             k_level_up_ex="עלה רמה!",
             k_locked="נעול",
             k_lower_score="ציון",
-            k_lvl="רמה.",
+            k_lvl="רמה ",
             k_melted_ex="נמס!",
             k_money="כסף",
             k_mult="מכפיל",
@@ -3772,7 +4059,7 @@ return {
             ph_display_stickers="הצג מדבקות הימור במהלך ריצה",
             ph_game_over="המשחק נגמר",
             ph_improve_run="שפר את הריצה שלך!",
-            ph_most_played="(יד מופעלת ביותר)",
+            ph_most_played="(היד המופעלת ביותר)",
             ph_mr_bones="ניצלת על ידי מר בונס",
             ph_no_boss_active="אין בוס פעיל",
             ph_no_vouchers="לא מומשו שוברים בריצה זו",
@@ -3782,9 +4069,9 @@ return {
             ph_score_cards_purchased="קלפים שנקנו",
             ph_score_furthest_ante="אנטה",
             ph_score_furthest_round="סיבוב",
-            ph_score_hand="יד הטובה ביותר",
+            ph_score_hand="היד הטובה ביותר",
             ph_score_new_collection="גילויים חדשים",
-            ph_score_poker_hand="יד מופעלת ביותר",
+            ph_score_poker_hand="היד המופעלת ביותר",
             ph_score_times_rerolled="פעמי גלגול מחדש",
             ph_select_challenge="בחר אתגר",
             ph_sneak_peek="הצצה מקדימה",
@@ -3803,11 +4090,11 @@ return {
             boss_streak="הכי הרבה בוסים ברצף",
             collection="אוסף",
             current_streak="",
-            furthest_ante="אנטה הגבוהה ביותר",
-            furthest_round="סיבוב הגבוה ביותר",
-            hand="יד הטובה ביותר",
+            furthest_ante="האנטה הגבוהה ביותר",
+            furthest_round="הסיבוב הגבוה ביותר",
+            hand="היד הטובה ביותר",
             most_money="הכי הרבה כסף",
-            poker_hand="יד מופעלת ביותר",
+            poker_hand="היד המופעלת ביותר",
             win_streak="רצף ניצחונות",
         },
         labels={
@@ -4115,7 +4402,7 @@ return {
                 "לאזור {C:attention}'קנה'",
             },
             s_3={
-                "זה אחד מ{C:attention}#1#",
+                "זה אחד מ-{C:attention}#1#",
                 "{C:attention}ג'וקרים{} שניתן להוסיף",
                 "לריצה שלך. כל {C:attention}ג'וקר",
                 "עושה משהו שונה",
@@ -4192,6 +4479,25 @@ return {
             },
         },
         v_dictionary={
+            -- Steamodded
+            a_blind_size="#1# גודל בליינד",
+            a_score="#1# ציון",
+            a_xblind_size="X#1# גודל בליינד",
+            a_xblind_size_minus="-X#1# גודל בליינד",
+            a_xchips="X#1# צ'יפים",
+            a_xchips_minus="-X#1# צ'יפים",
+            a_xscore="X#1# ציון",
+            a_xscore_minus="-X#1# ציון",
+            c_types="#1# סוגים",
+            cashout_hidden="...ועוד #1#",
+            smods_version_mismatch={
+                "גרסת Steamodded השתנתה",
+                "מאז תחילת הריצה הזו!",
+                "המשך הריצה עלול לגרום",
+                "להתנהגות לא צפויה ולקריסות.",
+                "גרסה בתחילת הריצה: #1#",
+                "גרסה נוכחית: #2#",
+            },
             a_chips="+#1#",
             a_chips_minus="-#1#",
             a_hands="+#1# ידיים",
@@ -4208,7 +4514,7 @@ return {
             completed="#1#/#2# הושלמו",
             deck_preview_wheel_plural="המספרים עשויים להיות נמוכים יותר בשל #1# קלפים שנמשכו כשהם הפוכים",
             deck_preview_wheel_singular="המספרים עשויים להיות נמוכים יותר בשל #1# קלף שנמשך כשהוא הפוך",
-            interest="#1# ריבית לכל ₪#2# מקסימום #3#",
+            interest="#1# ריבית לכל ₪#2# (מקסימום #3#)",
             loyalty_active="פעיל!",
             loyalty_inactive="#1# נותר",
             ml_foil_desc={
@@ -4231,8 +4537,8 @@ return {
                 "פוליכרום",
                 "X#1# מכפיל",
             },
-            remaining_discard_money="השלכות שנותרו — ₪#1# כל אחת",
-            remaining_hand_money="ידיים שנותרו — ₪#1# כל אחת",
+            remaining_discard_money="השלכות שנותרו (₪#1# כל אחת)",
+            remaining_hand_money="ידיים שנותרו (₪#1# כל אחת)",
             unlocked="#1#/#2# נפתחו",
         },
         v_text={
@@ -4255,7 +4561,7 @@ return {
                 "{C:green}1 מתוך #1#{} קלפים נמשכים הפוכים",
             },
             ch_c_inflation={
-                "הרם מחירים ב{C:money}₪1{} בכל רכישה",
+                "הרם מחירים ב-{C:money}₪1{} בכל רכישה",
             },
             ch_c_minus_hand_size_per_X_dollar={
                 "אחזק {C:red}-1{} קלפים ביד לכל {C:money}₪#1#{} שיש לך",
@@ -4270,7 +4576,7 @@ return {
                 "כל {C:attention}הבליינדים{} לא נותנים פרס כסף",
             },
             ch_c_no_reward_specific={
-                "{C:attention}בלינדי #1#{} לא נותנים פרס כסף",
+                "{C:attention}בליינד #1#{} לא נותן פרס כסף",
             },
             ch_c_no_shop_jokers={
                 "ג'וקרים לא מופיעים יותר ב{C:attention}חנות",
@@ -4282,7 +4588,7 @@ return {
                 "כשבוס אנטה {C:attention}#1#{} מובס, כל הג'וקרים הופכים {C:attention}נצחיים",
             },
             ch_c_set_joker_slots_ante={
-                "כשבוס אנטה {C:attention}#1#{} מובס, חריצי ג'וקר מוגדרים ל{C:attention}0",
+                "כשבוס אנטה {C:attention}#1#{} מובס, חריצי ג'וקר מוגדרים ל-{C:attention}0",
             },
             ch_c_set_seed={
                 "ניסיון אחד עם זרע מוגדר: {C:inactive}{מוסתר}",

@@ -1,117 +1,19 @@
 --- HebrewBalatro - Full Hebrew Translation Mod
---- Requires: Steamodded >= 0.9.8, Lovely Injector
+--- Requires: Steamodded (1.0.0 beta), Lovely Injector
 --- Author: Hen Hatuka
 
--- ─── UTF-8 helpers ───────────────────────────────────────────────────────────
+local bidi = assert(SMODS.load_file('bidi.lua'))()
 
-local function utf8_split(s)
-    local out, i, n = {}, 1, #s
-    while i <= n do
-        local b = s:byte(i)
-        local len
-        if b < 0x80 then len = 1
-        elseif b < 0xC0 then len = 1
-        elseif b < 0xE0 then len = 2
-        elseif b < 0xF0 then len = 3
-        else len = 4 end
-        out[#out + 1] = s:sub(i, i + len - 1)
-        i = i + len
-    end
-    return out
-end
+-- Used by lovely/patch.toml.
+HebrewBalatro = {}
 
-local function utf8_codepoint(c)
-    local b1, b2, b3, b4 = c:byte(1, 4)
-    if not b1 then return nil end
-    if b1 < 0x80 then return b1 end
-    if b1 < 0xE0 then return (b1 - 0xC0) * 0x40 + (b2 - 0x80) end
-    if b1 < 0xF0 then return (b1 - 0xE0) * 0x1000 + (b2 - 0x80) * 0x40 + (b3 - 0x80) end
-    return (b1 - 0xF0) * 0x40000 + (b2 - 0x80) * 0x1000 + (b3 - 0x80) * 0x40 + (b4 - 0x80)
-end
-
-local function has_hebrew(s)
-    if type(s) ~= 'string' then return false end
-    for i = 1, #s do
-        local b = s:byte(i)
-        if b == 0xD6 or b == 0xD7 then return true end
-    end
-    return false
-end
-
--- ─── BiDi pre-reversal ───────────────────────────────────────────────────────
--- LOVE/HarfBuzz applies Unicode BiDi to Hebrew text, displaying it in visual
--- RTL order (reversed from memory). Pre-reversing Hebrew strings cancels out
--- HarfBuzz's reversal so text renders in logical (memory) order — matching
--- what is written in the localization files.
-
-local function is_rtl_cp(cp)
-    return cp and ((cp >= 0x0590 and cp <= 0x05FF) or (cp >= 0xFB1D and cp <= 0xFB4F))
-end
-
-local function classify(char)
-    local cp = utf8_codepoint(char)
-    if is_rtl_cp(cp) then return 'rtl' end
-    if char == ' ' or char == '\t' or char == '\n' then return 'neutral' end
-    return 'ltr'
-end
-
-local MIRROR = {['(']=')', [')']='(', ['[']=']', [']']='[', ['{']='}', ['}']='{'}
-
-local function bidi_reorder(text)
-    if type(text) ~= 'string' or text == '' then return text end
-
-    -- Preserve leading/trailing spaces so colored-text segment spaces
-    -- land in the correct position after HarfBuzz rendering.
-    local lead, trail = '', ''
-    local s, e = 1, #text
-    while s <= e and text:byte(s) == 0x20 do s = s + 1 end
-    while e >= s and text:byte(e) == 0x20 do e = e - 1 end
-    if s > 1 then lead = text:sub(1, s - 1) end
-    if e < #text then trail = text:sub(e + 1) end
-    local mid = text:sub(s, e)
-    if mid == '' then return text end
-
-    local chars = utf8_split(mid)
-    local has_rtl = false
-    for i = 1, #chars do
-        if is_rtl_cp(utf8_codepoint(chars[i])) then has_rtl = true; break end
-    end
-    if not has_rtl then return text end
-
-    local runs, cur = {}, nil
-    for i = 1, #chars do
-        local k = classify(chars[i])
-        if not cur or cur.kind ~= k then
-            if cur then runs[#runs + 1] = cur end
-            cur = {kind = k, chars = {}}
-        end
-        cur.chars[#cur.chars + 1] = chars[i]
-    end
-    if cur then runs[#runs + 1] = cur end
-
-    local out = {}
-    for i = #runs, 1, -1 do
-        local r = runs[i]
-        if r.kind == 'rtl' then
-            for j = #r.chars, 1, -1 do out[#out + 1] = MIRROR[r.chars[j]] or r.chars[j] end
-        else
-            for j = 1, #r.chars do out[#out + 1] = r.chars[j] end
-        end
-    end
-    return lead .. table.concat(out) .. trail
-end
-
--- Global alias used by the Lovely engine/text.lua DynaText patch, which
--- renders text character-by-character left-to-right (no HarfBuzz BiDi per
--- glyph). Pre-reordering the whole string there yields correct RTL display.
-HebrewBalatro_bidi = bidi_reorder
-
--- ─── Register Hebrew language ────────────────────────────────────────────────
+-- ─── Language ────────────────────────────────────────────────────────────────
 
 SMODS.Language({
     key = 'he',
     label = 'עברית',
     loc_key = 'en-us',
+    button = 'משוב על תרגום',
     font = {
         file = 'BalatroHebrew.ttf',
         render_scale = 200,
@@ -120,139 +22,167 @@ SMODS.Language({
         FONTSCALE = 0.1,
         squish = 1,
         DESCSCALE = 1,
-        min_filter = 'nearest',
-        mag_filter = 'nearest',
-        hinting = 'mono',
     },
+    inject = function(self)
+        SMODS.Language.inject(self)
+        -- The game draws numbers such as the money counter in its English font,
+        -- which has no shekel sign. Fallbacks need the same size: both are 200.
+        G.FONTS[1].FONT:setFallbacks(self.font.FONT)
+    end,
 })
 
-local function patch_he_lang()
-    if G and G.LANGUAGES and G.LANGUAGES['he'] then
-        local L = G.LANGUAGES['he']
-        L.skip_crt = true
-        L.button = 'משוב על תרגום'
+-- Turn Hebrew on at every start: installing the mod is all a player has to do.
+-- This file runs inside Game:start_up, right before Steamodded injects languages
+-- and localization, so setting it here is enough. (It is too late to hook
+-- love.load: that is the function currently running.)
+-- 'he' goes in real_language and not in language, because the vanilla game only
+-- knows `language`. With the mod removed, the game falls back to its own language.
+if G.SETTINGS.language == 'he' then G.SETTINGS.language = 'en-us' end -- saved by versions <= 1.0.13
+G.SETTINGS.real_language = 'he'
+
+-- Steamodded stores some texts (deck skin palettes) while it loads, before it
+-- reads the localization files of mods. Read ours first.
+local mod = SMODS.current_mod
+function mod.process_loc_text() SMODS.handle_loc_file(mod.path, mod.id) end
+
+-- Steamodded writes "$" into Gold Card's value instead of using localize('$').
+local signed_dollars_ref = SMODS.signed_dollars
+function SMODS.signed_dollars(val)
+    return (signed_dollars_ref(val):gsub('%$', localize('$')))
+end
+
+-- The game builds this placeholder text once, at startup, before Hebrew is loaded.
+G.P_BLINDS.bl_ox.collection_loc_vars = function() return {vars = {localize('ph_most_played')}} end
+
+-- ─── Right-to-left text ──────────────────────────────────────────────────────
+-- Each string is converted to visual order exactly once, where it is drawn:
+--   UIElement (labels, descriptions) -> HebrewBalatro.ui_text
+--   DynaText  (animated text)        -> HebrewBalatro.dyna_text
+-- Lines made of several elements have to be ordered as a whole:
+--   localized lines with coloured segments -> SMODS.localize_box below
+--   rows the game builds in English order  -> HebrewBalatro.layout_order
+--   ("Cash out: " next to "$5")
+
+local line_is_visual = false
+
+function HebrewBalatro.ui_text(config)
+    if config.he_visual then return config.text end
+    if config.he_line and config.he_line_source == config.text then return config.he_line end
+    return bidi.visual(config.text)
+end
+
+function HebrewBalatro.dyna_text(text)
+    if line_is_visual then return text end
+    return bidi.visual(text)
+end
+
+-- Challenge rules pass the blind's internal English name as their value.
+local BLIND_SIZE = {Small = 'קטן', Big = 'גדול'}
+
+-- Same string assembly as SMODS.localize_box.
+local function part_text(part, args)
+    local s = ''
+    for _, sub in ipairs(part.strings) do
+        local var = type(sub) ~= 'string' and args.vars[tonumber(sub[1])]
+        s = s .. (type(sub) == 'string' and sub or BLIND_SIZE[var] or format_ui_value(var) or 'ERROR')
+    end
+    return s
+end
+
+local localize_box_ref = SMODS.localize_box
+function SMODS.localize_box(lines, args)
+    local strings = {}
+    for i, part in ipairs(lines) do strings[i] = part_text(part, args) end
+    local pieces = bidi.visual_parts(strings)
+    if not pieces then return localize_box_ref(lines, args) end
+
+    local visual_lines = {}
+    for i, piece in ipairs(pieces) do
+        visual_lines[i] = {control = lines[piece.part].control, strings = {piece.text}}
+    end
+    line_is_visual = true
+    local ok, nodes = pcall(localize_box_ref, visual_lines, args)
+    line_is_visual = false
+    if not ok then error(nodes, 0) end
+
+    for _, node in ipairs(nodes) do
+        node.config.he_visual = true
+        if node.nodes and node.nodes[1] then node.nodes[1].config.he_visual = true end
+    end
+    return nodes
+end
+
+-- Returns the text of an element that sits inline in a row, or nil. `wrapped` is
+-- true for a plain column around a single text (the game's "label : value" tables).
+local function inline_text(el)
+    local c = getmetatable(el) == UIElement and el.config
+    if not c or c.he_visual or c.vert then return end
+    if el.UIT == G.UIT.T then
+        return tostring(c.ref_table and c.ref_table[c.ref_value] or c.text or ''), el
+    elseif el.UIT == G.UIT.O and c.object and getmetatable(c.object) == DynaText then
+        -- A DynaText can cycle through several strings (Misprint): one in Hebrew decides.
+        local first
+        for _, s in ipairs(c.object.config.string) do
+            if type(s) == 'table' then
+                s = (s.prefix or '') .. tostring(s.ref_table and s.ref_table[s.ref_value] or s.string or '') .. (s.suffix or '')
+            end
+            if bidi.has_hebrew(s) then return s, el end
+            first = first or tostring(s)
+        end
+        return first or '', el
+    elseif el.UIT == G.UIT.C and #el.children == 1 and not c.button and (not c.colour or c.colour[4] < 0.01)
+        and el.children[1].UIT == G.UIT.T then
+        local text, inner = inline_text(el.children[1])
+        return text, inner, true
     end
 end
 
-patch_he_lang()
-
-
--- Force Hebrew on every load. The mod is a Hebrew translation — there is
--- no reason to run it in another language.
-local _orig_love_load = love.load
-love.load = function(...)
-    local r = {_orig_love_load and _orig_love_load(...)}
-    if G and G.SETTINGS then G.SETTINGS.language = 'he' end
-    if G and G.LANGUAGES and G.LANGUAGES['he'] then
-        G.LANG = G.LANGUAGES['he']
+local function flip_align(c)
+    if c.align and not c.he_flipped then
+        c.align = c.align:gsub('[lr]', {l = 'r', r = 'l'})
+        c.he_flipped = true
     end
-    patch_he_lang()
-    return table.unpack(r)
 end
 
--- ─── Hooks: pre-reverse Hebrew before LOVE renders it ────────────────────────
-
-local _orig_newText = love.graphics.newText
-love.graphics.newText = function(font, text, ...)
-    if type(text) == 'string' and has_hebrew(text) then
-        text = bidi_reorder(text)
-    elseif type(text) == 'table' then
-        for i = 1, #text do
-            if type(text[i]) == 'string' and has_hebrew(text[i]) then
-                text[i] = bidi_reorder(text[i])
+-- Order in which a container lays out its children. Only the layout changes:
+-- game code looks children up by index, so node.children must stay as it is.
+function HebrewBalatro.layout_order(node)
+    local children, order, first = node.children, nil, 1
+    -- Left-aligned lines of text: speech bubbles, challenge rules.
+    if children[1] and children[1].config.he_visual then flip_align(node.config) end
+    while first <= #children do
+        local strings, inner, has_wrapped, has_colon, last = {}, {}, false, false, first - 1
+        for i = first, #children do
+            local text, el, wrapped = inline_text(children[i])
+            if not text then break end
+            strings[#strings + 1] = text == '' and '0' or text
+            inner[#inner + 1] = el
+            has_wrapped = has_wrapped or wrapped
+            has_colon = has_colon or text:match('^%s*:%s*$') ~= nil
+            last = i
+        end
+        -- Wrapped texts can also be unrelated columns, so those need the ":" cell.
+        local pieces = #strings > 1 and (not has_wrapped or has_colon) and bidi.visual_parts(strings)
+        if pieces then
+            order = order or {unpack(children)}
+            local count, pos = {}, first
+            for _, p in ipairs(pieces) do
+                if not count[p.part] then
+                    order[pos], pos = children[first + p.part - 1], pos + 1
+                end
+                count[p.part] = (count[p.part] or 0) + 1
+            end
+            for _, p in ipairs(pieces) do
+                local c = inner[p.part].config
+                if count[p.part] == 1 and inner[p.part].UIT == G.UIT.T and not c.ref_table and c.text ~= '' then
+                    c.he_line, c.he_line_source = p.text, c.text
+                end
+            end
+            if has_wrapped then
+                for i = first, last do flip_align(children[i].config) end
             end
         end
+        first = math.max(last, first) + 1
     end
-    return _orig_newText(font, text, ...)
-end
-
-local _orig_print = love.graphics.print
-love.graphics.print = function(text, ...)
-    if type(text) == 'string' and has_hebrew(text) then text = bidi_reorder(text) end
-    return _orig_print(text, ...)
-end
-
-local _orig_printf = love.graphics.printf
-love.graphics.printf = function(text, ...)
-    if type(text) == 'string' and has_hebrew(text) then text = bidi_reorder(text) end
-    return _orig_printf(text, ...)
-end
-
--- ─── Reverse segment order in multi-part description lines ────────────────────
--- SMODS.localize_box turns one description line into a row of text segments in
--- logical (LTR) order. Each segment is reversed internally by the newText hook,
--- but the segments themselves are still laid out left-to-right. For a Hebrew
--- line — especially one with a colored/fixed element like {C:diamonds}יהלום —
--- this puts the first word on the left. Reverse the segment list so the first
--- logical segment ends up on the right (visual RTL).
-local function line_has_hebrew(lines)
-    if type(lines) ~= 'table' then return false end
-    for _, part in ipairs(lines) do
-        if type(part) == 'table' and part.strings then
-            for _, sp in ipairs(part.strings) do
-                if type(sp) == 'string' and has_hebrew(sp) then return true end
-            end
-        end
-    end
-    return false
-end
-
--- Return getter/setter for a localize_box node's text, covering the three node
--- shapes it produces: plain UIT.T, a UIT.C wrapper around a UIT.T, and a UIT.O
--- wrapper around a DynaText.
-local function node_text_accessor(node)
-    if type(node) ~= 'table' then return nil end
-    if node.config and type(node.config.text) == 'string' then
-        return function() return node.config.text end,
-               function(v) node.config.text = v end
-    end
-    if node.nodes and node.nodes[1] and node.nodes[1].config then
-        local c = node.nodes[1].config
-        if type(c.text) == 'string' then
-            return function() return c.text end, function(v) c.text = v end
-        end
-        if c.object and c.object.config and type(c.object.config.string) == 'table'
-           and type(c.object.config.string[1]) == 'string' then
-            return function() return c.object.config.string[1] end,
-                   function(v) c.object.config.string[1] = v end
-        end
-    end
-    return nil
-end
-
--- LOVE lays out each text segment as an independent object and trims the space
--- glyphs that fall on an object's outer edge, so leading/trailing spaces between
--- reversed segments vanish (words touch). Trim every segment's edge spaces and
--- re-insert each real word boundary as an explicit fixed-width spacer column.
-local SPACER_W = 0.13
-
-if SMODS and SMODS.localize_box then
-    local _orig_localize_box = SMODS.localize_box
-    SMODS.localize_box = function(lines, args)
-        local final_line = _orig_localize_box(lines, args)
-        if type(final_line) ~= 'table' or #final_line < 2 or not line_has_hebrew(lines) then
-            return final_line
-        end
-
-        local lead, trail = {}, {}
-        for i, node in ipairs(final_line) do
-            local get, set = node_text_accessor(node)
-            if get then
-                local t = get()
-                lead[i]  = (t:match('^ ') ~= nil)
-                trail[i] = (t:match(' $') ~= nil)
-                local trimmed = t:gsub('^ +', ''):gsub(' +$', '')
-                if trimmed ~= '' then set(trimmed) end
-            end
-        end
-
-        local rev = {}
-        for i = #final_line, 1, -1 do
-            rev[#rev + 1] = final_line[i]
-            if i > 1 and (trail[i - 1] or lead[i]) then
-                rev[#rev + 1] = {n = G.UIT.C, config = {minw = SPACER_W}, nodes = {}}
-            end
-        end
-        return rev
-    end
+    return order or children
 end

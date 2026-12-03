@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# `git archive` builds the release zip from what is left.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/icon.png export-ignore
+/manifest.json export-ignore
+/tests export-ignore
+/fonts export-ignore
